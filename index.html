@@ -160,7 +160,10 @@ body:not(.editando) .cel .pv:empty:before{font-size:13px;letter-spacing:.2em;col
 .cuenta .ctp{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--malva);margin-top:1.5mm}
 .cuenta .cn{font:700 30px "Libre Baskerville",Georgia,serif;letter-spacing:.06em;color:#3a2326;margin-top:4mm}
 .cuenta .ctt{font-size:16px;color:#3a2326;margin-top:2mm}
-.cuenta:hover>.x{opacity:1}
+.cuenta:hover>.x,.paq:hover>.x{opacity:1}
+.paq{position:absolute;left:24mm;right:26mm;bottom:22mm;height:23mm;display:flex;align-items:center;justify-content:space-between;gap:8mm;background:rgba(255,255,255,.88);border-radius:2mm;padding:0 9mm;border-left:1.2mm solid var(--oliva2);box-shadow:0 1.5mm 5mm rgba(66,0,2,.07)}
+.paq .pn{font:700 19px "Libre Baskerville",Georgia,serif;color:var(--vino)}.paq .pd{text-wrap:balance;font-size:15px;line-height:1.4;color:#3a2326;margin-top:1.5mm}
+.paq .pill{flex:none;font-size:38px;text-align:center}.paq .pill small{display:block;font-size:11px;letter-spacing:.18em;margin:5px 0 0}
 .pago .pwa{position:absolute;left:0;right:0;bottom:30mm;text-align:center;font-size:15px;letter-spacing:.08em;color:var(--vino)}
 .pago .pwa span:last-child{font-weight:700}
 /* condiciones */
@@ -321,14 +324,14 @@ const ORIGINAL={
   cuentas:[{b:'Banco [nombre]',tipo:'Cuenta de ahorro en lempiras',num:'0000-0000-0000',tit:'A nombre de [titular]'},{b:'Banco [nombre]',tipo:'Cuenta de cheques en lempiras',num:'0000-0000-0000',tit:'A nombre de [titular]'}],
   condT:'Condiciones',
   condiciones:[
-   {t:'Depósito de garantía',d:'Al reservar se deja un depósito de [__ %] del valor de la renta. Se devuelve completo al recibir los artículos en buen estado.'},
+   {t:'Depósito de garantía',d:'Se pide solo cuando recoges los artículos en persona. El monto depende de lo que lleves y se devuelve completo al regresarlos en buen estado.'},
    {t:'Reserva y anticipo',d:'La fecha se aparta con un anticipo de [__ %] del total. Sin anticipo, la fecha no queda reservada.'},
    {t:'Pago del saldo',d:'El saldo se paga [__ días] antes del evento o contra entrega. Efectivo o transferencia.'},
    {t:'Entrega y recogida',d:'El costo de entrega y recogida depende de la zona. Se recoge al terminar el evento.'},
-   {t:'Daños y faltantes',d:'Los artículos dañados, rotos o faltantes se cobran al precio de reposición. El depósito se usa primero para cubrirlos.'},
+   {t:'Daños y faltantes',d:'Los artículos dañados, rotos o faltantes se cobran al precio de reposición. Si dejaste depósito, se usa primero para cubrirlos.'},
    {t:'Cambios y cancelaciones',d:'Cambios de fecha con [__ días] de aviso. Si se cancela, el anticipo [se devuelve / no se devuelve] según el aviso.'},
    {t:'Cuidado de los artículos',d:'Todo se entrega limpio y se devuelve en el mismo estado, sin manchas de cera ni de comida difícil de quitar.'},
-   {t:'Precios',d:'Precios por unidad y por evento de un día, en lempiras. Cada día adicional se cobra [__ %] extra.'}]},
+   {t:'Precios',d:'Cada artículo se renta individual. Los precios son por día y en lempiras.'}]},
  secciones:[
   {tipo:'col',n:'Copas y vasos',titulo:'Cristalería',nota:'Cristalería en tres colores para vestir cada puesto con elegancia.',hero:f('7073'),
    it:[I('Copa ámbar','Cristal acanalado con tallo torneado, tono ámbar cálido.',r('7079')),I('Copa verde','Cristal acanalado en verde olivo.',r('7080')),I('Copa azul','Cristal acanalado en azul petróleo.',r('7082')),{...I('Vaso de fresas','Vidrio con fresas pintadas y filo rojo.',r('7127')),e:.68}]},
@@ -352,7 +355,7 @@ const ORIGINAL={
    it:[I('Juego de 3 bases','Tres alturas, doradas con borde calado.',r('7165'),'juego'),{...I('Base pequeña','Dorada con borde calado, pie bajo.',r('base-pequena')),e:.5},{...I('Base mediana','Dorada con borde calado.',r('base-mediana')),e:.78},
     I('Base grande','Dorada con borde calado, pie alto.',r('base-grande')),
     I('Bandeja de corazón','Dorada con borde de encaje.',r('7158')),I('Bandeja rectangular','Dorada con borde calado.',r('7151')),I('Base de pedestal','Dorada, plato con borde liso.',r('7154'))]},
-  {tipo:'col',n:'Sillas y mesas',titulo:'',nota:'',hero:'',
+  {tipo:'col',n:'Sillas y mesas',titulo:'',nota:'',hero:'',paq:{n:'Paquete básico',d:'8 sillas plásticas, 1 mesa rectangular para 8 personas y 1 mantel.',p:'200',u:'por día'},
    it:[I('Silla Tiffany','Blanca, con cojín.',r('7104')),I('Silla plástica','Blanca, resistente.',r('7106')),I('Mesa coctelera','Alta y plegable.',r('7137')),I('Mesa coctelera con funda','Funda de licra azul.',r('7143'))]},
   {tipo:'col',n:'Mantelería',titulo:'',nota:'Manteles rectangulares y redondos en colores lisos. Precio por unidad.',hero:'',forma:'tela',
    it:[I('Blanco','',t('blanco')),I('Beige','',t('beige')),I('Gris','',t('gris')),I('Negro','',t('negro')),I('Chocolate','',t('chocolate')),I('Rojo','',t('rojo')),I('Fucsia','',t('fucsia')),I('Rosa','',t('rosa')),I('Lila','',t('lila')),I('Celeste','',t('celeste')),I('Azul rey','',t('azul-rey')),I('Verde olivo','',t('verde')),I('Verde salvia','',t('verde-salvia')),I('Verde menta','',t('verde-menta')),I('Verde pastel','',t('verde-pistacho')),I('Amarillo','',t('amarillo')),I('Mostaza','',t('mostaza')),I('Naranja','',t('naranja')),I('Melón','',t('melon'))]}
@@ -374,16 +377,17 @@ function ed(t,c,o,k,ph,multi){const e=el(t,c);e._o=o;e._k=k;e.dataset.ph=ph||'';
  if(!multi)e.onkeydown=v=>{if(v.key==='Enter'){v.preventDefault();e.blur()}};return e}
 /* celular: tocar un artículo abre una ficha con todo lo suyo */
 const ROT={n:'Nombre',d:'Descripción',m:'Medidas',p:'Precio en lempiras',u:'Se cobra por',t:'Título',nota:'Descripción',titulo:'Título',sub:'Subtítulo',cats:'Categorías',lema:'Frase de arriba',isv:'Nota al costado de las hojas',b:'Banco',tipo:'Tipo de cuenta',num:'Número de cuenta',tit:'A nombre de',tel:'Teléfono',red:'Redes',correo:'Correo',dir:'Ubicación',cierreSub:'Frase',cierreT:'Título',condT:'Título de la página',pagoT:'Título de la página',pagoNota:'Indicaciones de pago'};
-const BL='.cel,.fila,.cond,.cuenta',bloque=e=>e.closest(BL)||e.closest('.pagina');
+const BL='.cel,.fila,.cond,.cuenta,.paq',bloque=e=>e.closest(BL)||e.closest('.pagina');
 let campos=[];
 function ficha(bl,foco){const C=$('campos'),A=$('acc'),pg=bl.matches('.pagina'),mio=e=>!pg||!e.closest(BL);C.innerHTML='';A.innerHTML='';campos=[];
  const ord=pg?null:bl.querySelector('.ord'),cierra=()=>$('escribe').hidden=true;
- $('eti').textContent=pg?bl._t||bl.querySelector('.tab,.f').textContent:bl.matches('.cond')?'Condición':bl.matches('.cuenta')?'Cuenta de banco':'Artículo';
+ $('eti').textContent=pg?bl._t||bl.querySelector('.tab,.f').textContent:bl.matches('.cond')?'Condición':bl.matches('.cuenta')?'Cuenta de banco':bl.matches('.paq')?'Paquete':'Artículo';
  [...bl.querySelectorAll('.foto')].filter(mio).forEach(d=>{const b=el('button','cf'),[o,k]=d._foto;b.type='button';if(o[k]){const im=new Image();im.src=(window.IMG&&IMG[o[k]])||o[k];b.append(im)}b.append(el('span','',o[k]?'Cambiar foto':'Poner foto'));
   b.onclick=()=>{aplica();cierra();destino=[o,k];$('ft').click()};C.append(b)});
  [...bl.querySelectorAll('[contenteditable]')].filter(e=>mio(e)&&e._k!=='pie').forEach(e=>{const pr=e._k==='p',v=pr?fmt(e._o.p):e._o[e._k]||'',l=el('label'),q=el(pr?'input':'textarea');l.append(el('span','',ROT[e._k]||'Texto'),q);q.value=v;
   if(pr){q.inputMode='decimal';q.autocomplete='off';q.placeholder='Vacío = Consultar'}else{q.rows=v.length>90?5:v.length>34?2:1;if(e._k==='tel')q.inputMode='tel'}
   C.append(l);campos.push({q,o:e._o,k:e._k,v,pr});if(e===foco)setTimeout(()=>{q.focus();q.scrollIntoView({block:'center'})},60)});
+ if(bl.matches('.paq')){const x=el('button','qui','Quitar');x.type='button';x.onclick=()=>{cierra();bl.querySelector('.x').click()};A.append(x)}
  if(ord){const [L,k]=ord._L,b=(tx,fn,c)=>{const x=el('button',c||'',tx);x.type='button';x.onclick=()=>{aplica();cierra();cambia(fn)};A.append(x)};
   if(k>0)b('← Mover antes',()=>L.splice(k-1,0,L.splice(k,1)[0]));if(k<L.length-1)b('Mover después →',()=>L.splice(k+1,0,L.splice(k,1)[0]));b('Quitar',()=>L.splice(k,1),'qui')}
  $('escribe').hidden=false;$('escribe').firstElementChild.scrollTop=0}
@@ -395,7 +399,7 @@ const norm=s=>(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f.,]/
 const SIN=['','articulo','nuevo articulo'];
 function grupos(){const G=new Map();let z=0;
  S.secciones.forEach(s=>{if(s.tipo!=='montaje')s.it.forEach(it=>{const n=norm(it.n),k=SIN.includes(n)?'#'+z++:(s.forma==='tela'?'mantel:':'')+n;
-  if(G.has(k))G.get(k).its.push(it);else G.set(k,{nom:it.n||'Artículo sin nombre',cat:s.n,tela:s.forma==='tela',f:it.f,its:[it]})})});
+  if(G.has(k))G.get(k).its.push(it);else G.set(k,{nom:it.n||'Artículo sin nombre',cat:s.n,tela:s.forma==='tela',f:it.f,its:[it]})});if(s.paq)G.set('#paq'+z++,{nom:s.paq.n,cat:s.n,its:[s.paq]})});
  S.secciones.forEach(s=>{if(s.tipo==='montaje')s.it.forEach(it=>{const n=norm(it.n),a=norm(it.n+' '+it.d);let k=SIN.includes(n)?'#'+z++:G.has(a)?a:G.has(n)?n:a;
   if(G.has(k))G.get(k).its.push(it);else G.set(k,{nom:(it.n+' '+(it.d||'')).trim(),cat:'Solo en montajes',its:[it]})})});
  return [...G.values()]}
@@ -493,6 +497,7 @@ function render(){
     const fo=foto(it,'f','rec');if(it.e&&fo.firstChild)fo.firstChild.style.cssText='transform:scale('+it.e+');transform-origin:50% 100%';
     c.append(fo,tx,btn('x','×',()=>cambia(()=>s.it.splice(k,1)),'Quitar artículo'),orden(s.it,k));rj.append(c)});
    pg.append(rj);
+   if(s.paq&&gi===grupos.length-1){rj.style.bottom='51mm';const q=el('div','paq'),x=el('div');x.append(ed('div','pn',s.paq,'n','Paquete'),ed('div','pd',s.paq,'d','Qué incluye'));q.append(x,precio(s.paq),btn('x','×',()=>cambia(()=>delete s.paq),'Quitar paquete'));pg.append(q)}
    if(gi===0&&!s.hero&&s.nota)pg.append(ed('div','nota-c',s,'nota',''));
    const mas=el('div','mas');
    if(gi===grupos.length-1)mas.append(btn('add','+ Agregar artículo',()=>cambia(()=>s.it.push(I('Nuevo artículo')))));

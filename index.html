@@ -109,6 +109,7 @@ body:not(.editando) .cel .pv:empty:before{font-size:13px;letter-spacing:.2em;col
 .completa .arriba{position:absolute;left:0;right:0;top:14mm;text-align:center;color:#fff}
 .completa .arriba .cap{font-size:13px;font-weight:600;letter-spacing:.4em;text-shadow:0 1px 3px rgba(0,0,0,.6),0 0 14px rgba(0,0,0,.45)}
 .completa .arriba .f{font-size:130px;margin-top:2mm;text-shadow:0 2px 4px rgba(0,0,0,.35),0 0 24px rgba(0,0,0,.4)}
+.completa .arriba .f.alta{margin-top:12mm}.completa .arriba .f.media{margin-top:5mm}
 .clara .velo{display:none}
 .completa.clara .arriba{color:var(--vino)}
 .completa.clara .arriba .cap,.completa.clara .arriba .f{text-shadow:none}
@@ -131,6 +132,7 @@ body:not(.editando) .cel .pv:empty:before{font-size:13px;letter-spacing:.2em;col
 .rejilla{position:absolute;left:18mm;right:20mm;top:30mm;bottom:20mm;display:grid;gap:6mm 8mm}
 .cel{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;min-height:0}
 .cel .rec{flex:1;width:100%;min-height:0;margin-bottom:3mm}
+.rejilla.dos>.cel:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 4mm)}
 .cel .n{font:14px "Libre Baskerville",Georgia,serif;letter-spacing:.06em;text-transform:uppercase;line-height:1.3}
 .cel .d{font-size:12px;color:#6b4a4d;line-height:1.45;margin:1mm 4mm 2mm;min-height:2.9em}
 .nota-c{position:absolute;left:30mm;right:30mm;bottom:19mm;text-align:center;font-size:13px;color:#6b4a4d}
@@ -165,8 +167,12 @@ body:not(.editando) .cel .pv:empty:before{font-size:13px;letter-spacing:.2em;col
 .pi{position:relative;flex:1 1 0;display:flex;flex-direction:column;align-items:center;gap:1.5mm}
 .pi b{font-size:58px;font-weight:400;line-height:1;color:var(--oliva)}.pi span{font:13px/1.35 "Libre Baskerville",Georgia,serif;color:var(--vino);text-wrap:balance;min-height:2.7em}
 .pi .x{right:0;top:-3mm}.pi .ord{right:auto;left:0;top:-3mm}
+.conp{display:flex;align-items:center;gap:5mm}.conp .lista{flex:1;gap:0 6mm}.conp .fila{gap:1.5mm}.conp .fila .n{font-size:11.2px;letter-spacing:.01em;white-space:nowrap}.conp .fila:last-child:nth-child(odd){width:calc(50% - 3mm);justify-self:start}
+.conp .paq{align-self:stretch;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3mm;padding:0 0 0 5mm;margin:0;min-width:37mm}
+body:not(.editando) .conp .fila .pill:has(.pv:empty) .pv{letter-spacing:.08em}body:not(.editando) .conp .paq .pill:has(.pv:empty){font-size:17px}body:not(.editando) .conp .paq .pill:has(.pv:empty) small{display:none}
+.pt{font:12px/1.3 "Libre Baskerville",Georgia,serif;color:var(--vino)}
 .paq{flex:none;border-left:1px solid var(--rosa);padding:2mm 0 2mm 9mm;margin-left:2mm}
-.paq .pill{font-size:58px;text-align:center}.paq .pill small{display:block;font-size:12px;letter-spacing:.18em;margin:6px 0 0}
+.paq .pill{font-size:58px;text-align:center}.paq .pill small{display:block;font-size:12px;letter-spacing:.18em;margin:6px 0 0}.conp .paq .pill{font-size:40px}.conp .paq .pill small{font-size:11px}
 .pago .pwa{position:absolute;left:0;right:0;bottom:30mm;text-align:center;font-size:15px;letter-spacing:.08em;color:var(--vino)}
 .pago .pwa span:last-child{font-weight:700}
 /* condiciones */
@@ -336,6 +342,18 @@ const ORIGINAL={
    {t:'Cuidado de los artículos',d:'Todo se entrega limpio y se devuelve en el mismo estado, sin manchas de cera ni de comida difícil de quitar.'},
    {t:'Precios',d:'Cada artículo se renta individual. Los precios son por día y en lempiras.'}]},
  secciones:[
+  {tipo:'montaje',n:'Verde olivo',nota:'Mantel verde olivo con camino de gasa rosa, platos base labrados y copas ámbar.',fotos:[f('7013')],tot:{p:'',u:'por día'},
+   it:[I('Mantel rectangular','verde olivo'),I('Camino de mesa','gasa rosa'),I('Plato base','rosa labrado'),I('Copa','ámbar'),I('Silla Tiffany','blanca')]},
+  {tipo:'montaje',n:'Azul cielo',nota:'Mantel blanco con faldón, camino de gasa azul, platos base y copas en azul.',fotos:[f('7048')],tot:{p:'',u:'por día'},
+   it:[I('Mantel rectangular','blanco'),I('Faldón','blanco plisado'),I('Camino de mesa','gasa azul'),I('Plato base','azul labrado'),I('Copa','azul'),I('Silla Tiffany','blanca')]},
+  {tipo:'montaje',n:'Fucsia',nota:'Mantel fucsia con platos base de cristal y copas ámbar.',fotos:[f('7086')],tot:{p:'',u:'por día'},
+   it:[I('Mantel rectangular','fucsia'),I('Plato base','cristal ámbar'),I('Copa','ámbar'),I('Silla Tiffany','blanca')]},
+  {tipo:'montaje',n:'Rosa',nota:'Mantel rosa, plato base ámbar con plato perlado y vasos de fresa.',fotos:[f('7107')],tot:{p:'',u:'por día'},
+   it:[I('Mantel rectangular','rosa'),I('Plato base','cristal ámbar'),I('Plato','rosa perlado'),I('Vaso','de fresas'),I('Silla Tiffany','blanca')]},
+  {tipo:'montaje',n:'Mesa redonda',nota:'Mesa redonda con mantel blanco, camino de gasa azul y platos base azules.',fotos:[f('redonda-nivel')],tot:{p:'',u:'por día'},
+   it:[I('Mesa redonda',''),I('Mantel redondo','blanco'),I('Camino de mesa','gasa azul'),I('Plato base','azul labrado'),I('Silla Tiffany','blanca')]},
+  {tipo:'montaje',n:'Paquete básico',nota:'Lo necesario para sentar a 8 personas, en un solo precio.',fotos:[f('paquete')],it:[],
+   inc:[{c:'8',n:'Sillas plásticas'},{c:'1',n:'Mesa rectangular para 8'},{c:'1',n:'Mantel'}],tot:{p:'200',u:'por día'}},
   {tipo:'col',n:'Copas y vasos',titulo:'Cristalería',nota:'Cristalería en tres colores para vestir cada puesto con elegancia.',hero:f('7073'),
    it:[I('Copa ámbar','Cristal acanalado con tallo torneado, tono ámbar cálido.',r('7079')),I('Copa verde','Cristal acanalado en verde olivo.',r('7080')),I('Copa azul','Cristal acanalado en azul petróleo.',r('7082')),{...I('Vaso de fresas','Vidrio con fresas pintadas y filo rojo.',r('7127')),e:.68}]},
   {tipo:'col',n:'Platos base',titulo:'',nota:'',hero:'',forma:'filas',
@@ -344,22 +362,10 @@ const ORIGINAL={
   {tipo:'col',n:'Vajilla perlada',titulo:'',nota:'',hero:'',
    it:[I('Plato fuerte rosa','Cristal rosa con borde de perlas. Plato grande.',r('7069-fuerte')),{...I('Plato de postre rosa','Cristal rosa con borde de perlas. Plato pequeño.',r('7069-postre')),e:.78},
     I('Plato fuerte azul','Cristal azul con borde de perlas. Plato grande.',r('7068-fuerte')),{...I('Plato de postre azul','Cristal azul con borde de perlas. Plato pequeño.',r('7068-postre')),e:.78}]},
-  {tipo:'montaje',n:'Verde olivo',nota:'Mantel verde olivo con camino de gasa rosa, platos base labrados y copas ámbar.',fotos:[f('7013')],
-   it:[I('Mantel rectangular','verde olivo'),I('Camino de mesa','gasa rosa'),I('Plato base','rosa labrado'),I('Copa','ámbar'),I('Silla Tiffany','blanca')]},
-  {tipo:'montaje',n:'Azul cielo',nota:'Mantel blanco con faldón, camino de gasa azul, platos base y copas en azul.',fotos:[f('7048')],
-   it:[I('Mantel rectangular','blanco'),I('Faldón','blanco plisado'),I('Camino de mesa','gasa azul'),I('Plato base','azul labrado'),I('Copa','azul'),I('Silla Tiffany','blanca')]},
-  {tipo:'montaje',n:'Fucsia',nota:'Mantel fucsia con platos base de cristal y copas ámbar.',fotos:[f('7086')],
-   it:[I('Mantel rectangular','fucsia'),I('Plato base','cristal ámbar'),I('Copa','ámbar'),I('Silla Tiffany','blanca')]},
-  {tipo:'montaje',n:'Rosa',nota:'Mantel rosa, plato base ámbar con plato perlado y vasos de fresa.',fotos:[f('7107')],
-   it:[I('Mantel rectangular','rosa'),I('Plato base','cristal ámbar'),I('Plato','rosa perlado'),I('Vaso','de fresas'),I('Silla Tiffany','blanca')]},
-  {tipo:'montaje',n:'Mesa redonda',nota:'Mesa redonda con mantel blanco, camino de gasa azul y platos base azules.',fotos:[f('redonda-nivel')],
-   it:[I('Mesa redonda',''),I('Mantel redondo','blanco'),I('Camino de mesa','gasa azul'),I('Plato base','azul labrado'),I('Silla Tiffany','blanca')]},
   {tipo:'col',n:'Repostería',titulo:'Mesa de postres',nota:'Bases y bandejas doradas para lucir pasteles y bocadillos.',hero:f('7146'),
    it:[I('Juego de 3 bases','Tres alturas, doradas con borde calado.',r('7165'),'juego'),{...I('Base pequeña','Dorada con borde calado, pie bajo.',r('base-pequena')),e:.5},{...I('Base mediana','Dorada con borde calado.',r('base-mediana')),e:.78},
     I('Base grande','Dorada con borde calado, pie alto.',r('base-grande')),
     I('Bandeja de corazón','Dorada con borde de encaje.',r('7158')),I('Bandeja rectangular','Dorada con borde calado.',r('7151')),I('Base de pedestal','Dorada, plato con borde liso.',r('7154'))]},
-  {tipo:'montaje',n:'Paquete básico',nota:'Lo necesario para sentar a 8 personas, en un solo precio.',fotos:[f('paquete')],it:[],
-   inc:[{c:'8',n:'Sillas plásticas'},{c:'1',n:'Mesa rectangular para 8'},{c:'1',n:'Mantel'}],tot:{p:'200',u:'por día'}},
   {tipo:'col',n:'Sillas y mesas',titulo:'',nota:'',hero:'',
    it:[I('Silla Tiffany','Blanca, con cojín.',r('7104')),I('Silla plástica','Blanca, resistente.',r('7106')),I('Mesa coctelera','Alta y plegable.',r('7137')),I('Mesa coctelera con funda','Funda de licra azul.',r('7143'))]},
   {tipo:'col',n:'Mantelería',titulo:'',nota:'Manteles rectangulares y redondos en colores lisos. Precio por unidad.',hero:'',forma:'tela',
@@ -404,7 +410,7 @@ const SIN=['','articulo','nuevo articulo'];
 function grupos(){const G=new Map();let z=0;
  S.secciones.forEach(s=>{if(s.tipo!=='montaje')s.it.forEach(it=>{const n=norm(it.n),k=SIN.includes(n)?'#'+z++:(s.forma==='tela'?'mantel:':'')+n;
   if(G.has(k))G.get(k).its.push(it);else G.set(k,{nom:it.n||'Artículo sin nombre',cat:s.n,tela:s.forma==='tela',f:it.f,its:[it]})});});
- S.secciones.forEach(s=>{if(s.tot)G.set('#paq'+z++,{nom:s.n,cat:'Paquetes',f:s.fotos[0],its:[s.tot]});if(s.tipo==='montaje')s.it.forEach(it=>{const n=norm(it.n),a=norm(it.n+' '+it.d);let k=SIN.includes(n)?'#'+z++:G.has(a)?a:G.has(n)?n:a;
+ S.secciones.forEach(s=>{if(s.tot)G.set('#paq'+z++,{nom:s.inc?s.n:(/^mesa/i.test(s.n)?'':'Mesa ')+s.n+' completa',cat:'Paquetes',f:s.fotos[0],its:[s.tot]});if(s.tipo==='montaje')s.it.forEach(it=>{const n=norm(it.n),a=norm(it.n+' '+it.d);let k=SIN.includes(n)?'#'+z++:G.has(a)?a:G.has(n)?n:a;
   if(G.has(k))G.get(k).its.push(it);else G.set(k,{nom:(it.n+' '+(it.d||'')).trim(),cat:'Solo en montajes',its:[it]})})});
  return [...G.values()]}
 function ponPrecio(its,v){its.forEach(i=>i.p=num(v));document.querySelectorAll('.pv').forEach(e=>{if(its.includes(e._o))e.textContent=fmt(e._o.p)});guardar();
@@ -473,14 +479,14 @@ function render(){
  S.secciones.forEach((s,i)=>{
   if(s.tipo==='montaje'){
    pg=el('div','pagina completa');const fo=foto(s.fotos,0,'');if(s.pos&&fo.firstChild)fo.firstChild.style.objectPosition=s.pos;pg.append(fo,el('div','velo'));
-   const a=el('div','arriba');a.append(el('div','cap',s.tot?'Todo incluido':'Montaje completo'),ed('div','f',s,'n','Nombre'));pg.append(a);
-   const inc=el('div','incluye');inc.append(ed('div','nota',s,'nota','Descripción'),el('h4','',s.tot?'El paquete incluye':'Incluye · precio por unidad'));
-   const l=el('div',s.tot?'pinc':'lista');
+   const a=el('div','arriba');a.append(el('div','cap',s.inc?'Todo incluido':'Montaje completo'),ed('div','f'+(/^m/i.test(s.n)?' alta':/^v/i.test(s.n)?' media':''),s,'n','Nombre'));pg.append(a);
+   const inc=el('div','incluye');inc.append(ed('div','nota',s,'nota','Descripción'),el('h4','',s.inc?'El paquete incluye':'Incluye · precio por unidad'));
+   const l=el('div',s.inc?'pinc':'lista');
    s.it.forEach((it,k)=>{const row=el('div','fila'),x=el('div');x.append(ed('span','n',it,'n','Artículo'),ed('span','d',it,'d',''));
     row.append(x,precio(it),btn('x','×',()=>cambia(()=>s.it.splice(k,1)),'Quitar'),orden(s.it,k));l.append(row)});
-   if(s.tot){s.inc.forEach((it,k)=>{const q=el('div','pi');q.append(ed('b','f',it,'c','1'),ed('span','',it,'n','Artículo'),btn('x','×',()=>cambia(()=>s.inc.splice(k,1)),'Quitar'),orden(s.inc,k));l.append(q)});const q=el('div','paq');q.append(precio(s.tot));l.append(q)}
-   inc.append(l);pg.append(inc);pg._t=s.tot?s.n:'Montaje '+s.n;if(!s.tot)corta.push([pg,l,'incluye',s.n]);
-   const mas=el('div','mas');if(!s.tot||s.inc.length<5)mas.append(btn('add','+ Agregar a la lista',()=>cambia(()=>s.tot?s.inc.push({c:'1',n:'Artículo'}):s.it.push(I('Artículo')))));pg.append(mas);
+   if(s.inc){s.inc.forEach((it,k)=>{const q=el('div','pi');q.append(ed('b','f',it,'c','1'),ed('span','',it,'n','Artículo'),btn('x','×',()=>cambia(()=>s.inc.splice(k,1)),'Quitar'),orden(s.inc,k));l.append(q)});const q=el('div','paq');q.append(precio(s.tot));l.append(q)}
+   if(s.tot&&!s.inc){const w=el('div','conp'),q=el('div','paq');q.append(el('div','pt','Mesa completa'),precio(s.tot));w.append(l,q);inc.append(w)}else inc.append(l);pg.append(inc);pg._t=s.inc?s.n:'Montaje '+s.n;if(!s.inc)corta.push([pg,l,'incluye',s.n]);
+   const mas=el('div','mas');if(!s.inc||s.inc.length<5)mas.append(btn('add','+ Agregar a la lista',()=>cambia(()=>s.inc?s.inc.push({c:'1',n:'Artículo'}):s.it.push(I('Artículo')))));pg.append(mas);
    controles(pg,i);pie(pg);H.append(pg);return}
   /* colección: página de foto (si tiene) y páginas de productos */
   let primera=true;
@@ -494,7 +500,7 @@ function render(){
   grupos.forEach((g,gi)=>{
    pg=el('div','pagina');adornos(pg);pg.append(ed('div','tab',s,'n','Categoría'));
    const rj=el('div','rejilla'+(s.forma?' '+s.forma:''));
-   if(!s.forma){const c=cada<=4?2:3;rj.style.gridTemplateColumns='repeat('+c+',1fr)';rj.style.gridTemplateRows='repeat('+Math.ceil(cada/c)+',1fr)'}
+   if(!s.forma){const c=cada<=4?2:3;if(c===2)rj.classList.add('dos');rj.style.gridTemplateColumns='repeat('+c+',1fr)';rj.style.gridTemplateRows='repeat('+Math.ceil(cada/c)+',1fr)'}
    if(s.forma==='tela'){rj.style.gridTemplateColumns='repeat(3,1fr)';rj.style.alignContent='start';rj.style.top='30mm'}
    if(s.forma==='filas')rj.style.gridTemplateRows='repeat('+g.length+',1fr)';
    g.forEach(it=>{const k=s.it.indexOf(it),c=el('div','cel'),tx=el('div','txt');
@@ -510,7 +516,7 @@ function render(){
  });
 
  const en=el('div','entre');
- en.append(btn('add','+ Agregar montaje',()=>cambia(()=>S.secciones.push({tipo:'montaje',n:'Nuevo montaje',nota:'',fotos:[''],it:[I('Artículo')]}))),' ',
+ en.append(btn('add','+ Agregar montaje',()=>cambia(()=>S.secciones.push({tipo:'montaje',n:'Nuevo montaje',nota:'',fotos:[''],it:[I('Artículo')],tot:{p:'',u:'por día'}}))),' ',
   btn('add','+ Agregar categoría',()=>cambia(()=>S.secciones.push({tipo:'col',n:'Nueva categoría',titulo:'',nota:'',hero:'',it:[I('Nuevo artículo')]}))));H.append(en);
 
  /* condiciones */

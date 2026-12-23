@@ -206,7 +206,7 @@ body:not(.editando) .conp .fila .pill:has(.pv:empty) .pv{letter-spacing:.08em}bo
 body:not(.editando) :is(.ctl,.add,.x,.entre,.mas,.subir){display:none}
 body:not(.editando) [contenteditable]:empty{display:none}
 body:not(.editando) .foto.vacia{visibility:hidden}
-body:not(.editando) .pill:has(.pv:empty) .pre{display:none}
+body:not(.editando) .pill:has(.pv:empty) :is(.pre,small){display:none}
 body:not(.editando) .pv:empty:before{content:"Consultar";color:inherit;display:inline}
 body:not(.editando) .pv:empty{display:inline}
 
@@ -479,7 +479,7 @@ function render(){
  S.secciones.forEach((s,i)=>{
   if(s.tipo==='montaje'){
    pg=el('div','pagina completa');const fo=foto(s.fotos,0,'');if(s.pos&&fo.firstChild)fo.firstChild.style.objectPosition=s.pos;pg.append(fo,el('div','velo'));
-   const a=el('div','arriba');a.append(el('div','cap',s.inc?'Todo incluido':'Montaje completo'),ed('div','f'+(/^m/i.test(s.n)?' alta':/^v/i.test(s.n)?' media':''),s,'n','Nombre'));pg.append(a);
+   const a=el('div','arriba');a.append(el('div','cap',s.inc?'Todo incluido':'Montaje completo'),ed('div','f'+(/^m/i.test(s.n)?' alta':/^[va]/i.test(s.n)?' media':''),s,'n','Nombre'));pg.append(a);
    const inc=el('div','incluye');inc.append(ed('div','nota',s,'nota','Descripción'),el('h4','',s.inc?'El paquete incluye':'Incluye · precio por unidad'));
    const l=el('div',s.inc?'pinc':'lista');
    s.it.forEach((it,k)=>{const row=el('div','fila'),x=el('div');x.append(ed('span','n',it,'n','Artículo'),ed('span','d',it,'d',''));
@@ -491,7 +491,7 @@ function render(){
   /* colección: página de foto (si tiene) y páginas de productos */
   let primera=true;
   if(s.hero){pg=el('div','pagina completa'+(s.claro?' clara':''));pg.append(foto(s,'hero',''),el('div','velo solo'));
-   const a=el('div','arriba');a.append(ed('div','cap',s,'n',''),ed('div','f',s,'titulo','Título'));pg.append(a,ed('div','nota-b',s,'nota',''));
+   const a=el('div','arriba');a.append(ed('div','cap',s,'n',''),ed('div','f'+(/^m/i.test(s.titulo)?' alta':/^[va]/i.test(s.titulo)?' media':''),s,'titulo','Título'));pg.append(a,ed('div','nota-b',s,'nota',''));
    const mas=el('div','mas');mas.append(btn('add','Quitar página de foto',()=>cambia(()=>s.hero=''),));pg.append(mas);
    controles(pg,i);pg._t=s.n;H.append(pg);primera=false}
   const por=POR[s.forma]||(s.it.length<=4?4:6),grupos=[];
@@ -539,7 +539,8 @@ function render(){
  pg=el('div','pagina cierre');pg.append(foto(m,'cierre','p-foto'),el('div','p-velo'),ed('div','c-sub',m,'cierreSub',''),ed('div','c-tit f',m,'cierreT',''));
  const dt=el('div','datos');[['tel','Teléfono'],['red','Redes'],['correo','Correo'],['dir','Ubicación']].forEach(([k,ph],j)=>{if(j)dt.append(el('span','','·'));dt.append(ed('span','',m,k,ph))});
  lg=new Image();lg.className='p-logo';lg.src=logo();pg.append(dt,lg);pg._t='Contacto';H.append(pg);
- corta.forEach(a=>reparte(...a));ajusta();indice();scrollTo(0,y);
+ corta.forEach(a=>reparte(...a));
+ document.querySelectorAll('.pago .pwa').forEach(w=>{const c=w.parentNode.querySelector('.cuentas');if(c){w.style.top=Math.min(c.offsetTop+c.offsetHeight+38,w.offsetTop)+'px';w.style.bottom='auto'}});ajusta();indice();scrollTo(0,y);
 }
 let ojo;
 /* celular: la hoja se reduce entera, como una foto, para que nada se mueva de lugar */
